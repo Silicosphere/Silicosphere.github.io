@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import { team } from '../constants/team'
 import { researchAreas } from '../data/research.js'
 import { quotes } from '../data/quotes.js'
+import { worldModelDefinition } from '../data/definition.js'
 import { getLatestUpdates, formatDate } from '../services/updatesService'
 import { SectionTitle } from '../components/common/SectionTitle'
 import { WorldModelVisual } from '../components/common/WorldModelVisual'
@@ -80,6 +81,27 @@ export function HomePage() {
           </div>
         ))}
       </motion.section>
+
+      <section className="page-section definition-section">
+        <motion.div {...fadeUp}>
+          <SectionTitle
+            eyebrow="Definition"
+            title="What is a world model?"
+            description="The working definition behind our research, cited from the International Conference on World Models."
+          />
+        </motion.div>
+        <motion.div {...fadeUp} className="definition-card">
+          {worldModelDefinition.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <p className="definition-source">
+            Source:{' '}
+            <a href={worldModelDefinition.sourceUrl} target="_blank" rel="noreferrer">
+              {worldModelDefinition.source}
+            </a>
+          </p>
+        </motion.div>
+      </section>
 
       <section className="quote-section">
         <motion.blockquote {...fadeUp} className="main-quote">

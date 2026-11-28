@@ -3,10 +3,13 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { team } from '../constants/team'
 import { getPosts, formatDate } from '../services/postsService'
+import { externalPosts } from '../data/externalPosts.js'
 import { SectionTitle } from '../components/common/SectionTitle'
 
 export function PostsPage() {
-  const posts = getPosts()
+  const posts = [...externalPosts, ...getPosts()].sort(
+    (left, right) => new Date(right.date) - new Date(left.date),
+  )
 
   return (
     <main>
@@ -43,7 +46,13 @@ export function PostsPage() {
                   {formatDate(post.date)} &bull; {post.readingMinutes} min read
                 </p>
                 <h3>
-                  <Link to={`/posts/${post.slug}`}>{post.title}</Link>
+                  {post.url ? (
+                    <a href={post.url} target="_blank" rel="noreferrer">
+                      {post.title}
+                    </a>
+                  ) : (
+                    <Link to={`/posts/${post.slug}`}>{post.title}</Link>
+                  )}
                 </h3>
                 <p className="post-summary">{post.summary}</p>
                 {post.tags.length > 0 ? (

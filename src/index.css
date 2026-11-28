@@ -670,6 +670,45 @@ h3 {
   }
 }
 
+/* ---------- Definition ---------- */
+
+.definition-card {
+  margin-top: 24px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.definition-card p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.definition-card p + p {
+  margin-top: 14px;
+}
+
+.definition-card .definition-source {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.definition-source a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .definition-card {
+    padding: 22px 20px;
+  }
+}
+
 /* ---------- Posts ---------- */
 
 .posts-list {
