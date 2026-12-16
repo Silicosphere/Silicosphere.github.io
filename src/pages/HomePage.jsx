@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { team } from '../constants/team'
 import { researchAreas } from '../data/research.js'
+import { egoCurationPipeline } from '../data/progress.js'
 import { quotes } from '../data/quotes.js'
 import { worldModelDefinition } from '../data/definition.js'
 import { getLatestUpdates, formatDate } from '../services/updatesService'
@@ -146,6 +147,38 @@ export function HomePage() {
             </motion.article>
           ))}
         </div>
+      </section>
+
+      <section className="page-section">
+        <motion.div {...fadeUp}>
+          <SectionTitle
+            eyebrow="Progress"
+            title="What we've done so far"
+            description="The open-source pipeline supporting our research and its repository."
+          />
+        </motion.div>
+
+        <motion.article {...fadeUp} className="pipeline-card">
+          <div className="pipeline-card-head">
+            <div>
+              <p className="pipeline-eyebrow">Open-source pipeline</p>
+              <h3>{egoCurationPipeline.name}</h3>
+            </div>
+            <a href={egoCurationPipeline.url} target="_blank" rel="noreferrer" className="pipeline-link">
+              View repository &rarr;
+            </a>
+          </div>
+          <p className="pipeline-description">{egoCurationPipeline.description}</p>
+          <ol className="pipeline-steps">
+            {egoCurationPipeline.steps.map((step, index) => (
+              <li key={step.title} className="pipeline-step">
+                <span className="pipeline-step-index">{String(index + 1).padStart(2, '0')}</span>
+                <h4>{step.title}</h4>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </motion.article>
       </section>
 
       <section className="page-section">
