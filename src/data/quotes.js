@@ -2,7 +2,7 @@ export const quotes = [
   {
     id: 'piaget',
     text:
-      'Intelligence is what you use when you don\u2019t know what to do.',
+      'Intelligence is not what you know, it\'s what you do when you don\'t know',
     author: 'Jean Piaget',
     context: 'developmental psychologist',
   },
